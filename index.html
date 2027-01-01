@@ -1066,7 +1066,7 @@ function fetchTopManga(){
     .catch(function(){ return fetchJikanList("https://api.jikan.moe/v4/top/manga?limit=24&filter=bypopularity"); });
 }
 function fetchMangaSearch(q){
-  return fetchKitsuList("https://kitsu.io/api/edge/manga?filter[text]=" + encodeURIComponent(q) + "&page[limit]=24&sort=-favoritesCount&" + KITSU_FIELDS)
+  return fetchKitsuList("https://kitsu.io/api/edge/manga?filter[text]=" + encodeURIComponent(q) + "&page[limit]=20&sort=-favoritesCount&" + KITSU_FIELDS)
     .catch(function(){ return fetchJikanList("https://api.jikan.moe/v4/manga?q=" + encodeURIComponent(q) + "&limit=24&order_by=members&sort=desc&sfw=true"); });
 }
 function mapOpenLibrary(doc){
