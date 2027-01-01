@@ -144,6 +144,7 @@ section.block{padding-top:1.25rem}
 @media (min-width:640px){ .grid-cards{grid-template-columns:repeat(4,1fr)} }
 @media (min-width:768px){ .grid-cards{grid-template-columns:repeat(5,1fr)} }
 .card-btn{display:block; width:100%; text-align:left; padding:0}
+.cover-img{width:100%; aspect-ratio:2/3; object-fit:cover; display:block}
 .cover-frame{position:relative; display:block; overflow:hidden; border-radius:.5rem; box-shadow:0 2px 8px rgb(0 0 0/.18)}
 .cover-frame img{width:100%; aspect-ratio:2/3; object-fit:cover}
 .badge-vol{position:absolute; bottom:.375rem; right:.375rem; background:rgb(0 0 0/.8); color:#fcd34d; border-radius:.375rem; padding:.125rem .375rem; font-family:"Archivo Narrow",sans-serif; font-size:11px; font-weight:700}
@@ -499,7 +500,7 @@ var ICONS = {
 };
 function coverHTML(coverUrl, title, kind){
   if(coverUrl){
-    return '<img src="' + esc(coverUrl) + '" alt="Portada de ' + esc(title) + '" loading="lazy" onerror="this.outerHTML=window.__spine(this.dataset.t,this.dataset.k)" data-t="' + esc(title) + '" data-k="' + kind + '" />';
+    return '<img class="cover-img" src="' + esc(coverUrl) + '" alt="Portada de ' + esc(title) + '" loading="lazy" onerror="this.outerHTML=window.__spine(this.dataset.t,this.dataset.k)" data-t="' + esc(title) + '" data-k="' + kind + '" />';
   }
   return spineHTML(title, kind);
 }
