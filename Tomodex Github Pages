@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tomodex — Tu colección de manga y cómics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f3ede2; --text:#1c1917; --dim:#78716c;
+  --border:#e8e0d4; --accent:#d97706; --accent-strong:#f59e0b; --on-accent:#1c1917;
+  --danger:#e11d48; --danger-bg:#fff1f2; --ok:#15803d; --ok-bg:#f0fdf4;
+  --shadow:0 4px 14px rgb(0 0 0/.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141210; --surface:#201c18; --surface-2:#2a2520; --text:#f5f0e8; --dim:#a8a29e;
+    --border:#3a342c; --accent:#f59e0b; --accent-strong:#fbbf24; --on-accent:#1c1917;
+    --danger:#fb7185; --danger-bg:#3b1220; --ok:#4ade80; --ok-bg:#12291a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.45;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font:inherit; cursor:pointer; background:none; border:none; color:inherit}
+input,select{font:inherit}
+img{display:block}
+.fd{font-family:"Archivo",system-ui,sans-serif}
+.fn{font-family:"Archivo Narrow","Archivo",system-ui,sans-serif}
+.wrap{max-width:48rem; margin:0 auto; padding:0 1rem}
+.hidden{display:none!important}
+
+header.top{
+  position:sticky; top:0; z-index:40; border-bottom:1px solid var(--border);
+  background:color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter:blur(8px);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.top-in{display:flex; align-items:center; gap:.5rem; padding:.75rem 1rem; max-width:48rem; margin:0 auto}
+.tabs{flex:1; display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:.25rem}
+.tabs button{display:flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.5rem .25rem; font-family:"Archivo",sans-serif; font-size:.875rem; font-weight:800; color:var(--dim)}
+.tabs button[aria-selected="true"]{background:var(--text); color:var(--bg)}
+.tabs svg{width:1rem; height:1rem}
+.btn-add{flex-shrink:0; width:2.75rem; height:2.75rem; border-radius:999px; background:var(--accent-strong); color:var(--on-accent); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow)}
+.btn-add svg{width:1.25rem; height:1.25rem}
+
+.notice{margin-top:.75rem}
+.notice p{display:flex; align-items:center; justify-content:space-between; gap:.75rem; background:var(--text); color:var(--bg); border-radius:.75rem; padding:.75rem 1rem; font-size:.875rem; font-weight:600; margin:0}
+.notice button{flex-shrink:0; padding:.25rem; min-height:2rem}
+
+main{padding-bottom:7rem}
+h1.hero{font-family:"Archivo",sans-serif; font-size:34px; font-weight:900; line-height:1.05; letter-spacing:-.02em; margin:0}
+h1.hero .acc{color:var(--accent)}
+.lede{margin:.35rem 0 0; font-size:15px; color:var(--dim)}
+section.block{padding-top:1.25rem}
+
+.searchrow{display:flex; gap:.5rem; margin-top:.75rem}
+.input-icon{position:relative; flex:1}
+.input-icon svg{position:absolute; left:.75rem; top:50%; transform:translateY(-50%); width:1.25rem; height:1.25rem; color:var(--dim); pointer-events:none}
+.input-big{
+  width:100%; border:2px solid var(--text); background:var(--surface); border-radius:1rem;
+  padding:.75rem .75rem .75rem 2.75rem; font-size:1rem; font-weight:500; color:var(--text); outline:none;
+}
+.input-big::placeholder{color:var(--dim)}
+.input-vol{
+  width:76px; flex-shrink:0; border:2px solid var(--border); background:var(--surface); border-radius:1rem;
+  padding:.75rem .25rem; text-align:center; font-size:1rem; font-weight:500; color:var(--text); outline:none;
+}
+.input-vol::placeholder{color:var(--dim)}
+.btn-primary{
+  flex-shrink:0; border-radius:1rem; background:var(--accent-strong); color:var(--on-accent);
+  padding:.5rem 1rem; font-family:"Archivo",sans-serif; font-weight:800;
+}
+.btn-primary:disabled{opacity:.5}
+.btn-primary.block{width:100%; padding:.75rem; font-size:1rem; border-radius:.75rem}
+.btn-outline{
+  border:1px solid var(--border); border-radius:.75rem; padding:.625rem 1rem;
+  font-family:"Archivo",sans-serif; font-weight:700; color:var(--text); background:var(--surface);
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+}
+.btn-outline svg{width:1rem; height:1rem}
+.btn-outline.accented{border:2px solid var(--accent); color:var(--accent); font-weight:800}
+.btn-danger-solid{background:var(--danger); color:#fff; border-radius:.75rem; padding:.625rem 1rem; font-family:"Archivo",sans-serif; font-weight:800}
+.btn-ghost-danger{border:1px solid var(--border); border-radius:.75rem; padding:.625rem 1rem; font-weight:600; color:var(--danger); display:inline-flex; align-items:center; justify-content:center; gap:.5rem}
+.btn-ghost-danger svg{width:1rem; height:1rem}
+
+.check-result{margin-top:.75rem}
+.alert-danger{background:var(--danger-bg); border-radius:1rem; padding:1rem}
+.alert-danger .t{font-family:"Archivo",sans-serif; font-size:1.125rem; font-weight:900; color:var(--danger); margin:0}
+.alert-ok{background:var(--ok-bg); border-radius:1rem; padding:1rem}
+.alert-ok .t{font-family:"Archivo",sans-serif; font-size:1.125rem; font-weight:900; color:var(--ok); margin:0}
+.alert-ok p,.alert-danger p{margin:.25rem 0 0; font-size:.875rem}
+.check-list{list-style:none; margin:.5rem 0 0; padding:0}
+.check-list li+li{margin-top:.25rem}
+.check-list button{text-align:left; font-size:.875rem; font-weight:600; text-decoration:underline dotted; text-underline-offset:4px; padding:.25rem 0}
+
+.shelf-strip{position:relative; display:flex; align-items:flex-end; gap:.5rem; overflow-x:auto; padding:.25rem .25rem .5rem; margin-top:1.75rem; scrollbar-width:none}
+.shelf-strip::-webkit-scrollbar{display:none}
+.shelf-strip::after{content:""; position:absolute; left:0; right:0; bottom:0; height:7px; border-radius:3px; background:linear-gradient(180deg,#b45309,#92400e); box-shadow:0 3px 6px rgb(0 0 0/.25)}
+@media (prefers-color-scheme: dark){ .shelf-strip::after{background:linear-gradient(180deg,#78552a,#57401f)} }
+.shelf-strip button{width:86px; flex-shrink:0; overflow:hidden; border-radius:.375rem; box-shadow:0 4px 10px rgb(0 0 0/.3); padding:0; transition:transform .1s}
+.shelf-strip button:active{transform:scale(.95)}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-top:1.5rem; text-align:center}
+.stats div{background:var(--surface); border-radius:1rem; padding:.75rem .25rem; box-shadow:0 1px 3px rgb(0 0 0/.06)}
+.stats .n{font-family:"Archivo",sans-serif; font-size:1.5rem; font-weight:900; margin:0}
+.stats .l{font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--dim); margin:0}
+
+.backup{margin-top:1.5rem; background:var(--surface); border-radius:1rem; padding:1rem; box-shadow:0 1px 3px rgb(0 0 0/.06)}
+.backup h2{font-family:"Archivo",sans-serif; font-size:1rem; font-weight:800; margin:0}
+.backup p{margin:.35rem 0 0; font-size:.875rem; color:var(--dim); line-height:1.55}
+.backup .row{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem}
+.backup .row .btn-outline{flex:1 1 150px}
+
+.filters{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:1.5rem}
+.pill-group{display:inline-flex; overflow:hidden; border:1px solid var(--border); background:var(--surface); border-radius:999px}
+.pill-group button{padding:.5rem 1rem; font-size:.875rem; font-weight:700; color:var(--dim)}
+.pill-group button[aria-pressed="true"]{background:var(--accent-strong); color:var(--on-accent)}
+.pill-group.dark button[aria-pressed="true"]{background:var(--text); color:var(--bg)}
+.pill-single{border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:.5rem .75rem; font-size:.875rem; font-weight:700; color:var(--dim)}
+.pill-single[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+.input-search{
+  margin-top:.75rem; width:100%; border:1px solid var(--border); background:var(--surface); border-radius:.75rem;
+  padding:.625rem .75rem; font-size:15px; color:var(--text); outline:none;
+}
+.input-search:focus{border-color:var(--accent)}
+.input-search::placeholder{color:var(--dim)}
+
+.empty{padding:2.5rem 0; text-align:center}
+.empty .t{font-family:"Archivo",sans-serif; font-size:1.25rem; font-weight:800; margin:0}
+.empty p{margin:.5rem auto 0; max-width:24rem; font-size:.875rem; line-height:1.6; color:var(--dim)}
+.empty .row{display:flex; justify-content:center; gap:.5rem; margin-top:1rem; flex-wrap:wrap}
+
+.grid-cards{list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem .75rem}
+@media (min-width:640px){ .grid-cards{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:768px){ .grid-cards{grid-template-columns:repeat(5,1fr)} }
+.card-btn{display:block; width:100%; text-align:left; padding:0}
+.cover-frame{position:relative; display:block; overflow:hidden; border-radius:.5rem; box-shadow:0 2px 8px rgb(0 0 0/.18)}
+.cover-frame img{width:100%; aspect-ratio:2/3; object-fit:cover}
+.badge-vol{position:absolute; bottom:.375rem; right:.375rem; background:rgb(0 0 0/.8); color:#fcd34d; border-radius:.375rem; padding:.125rem .375rem; font-family:"Archivo Narrow",sans-serif; font-size:11px; font-weight:700}
+.badge-kind{position:absolute; top:.375rem; left:.375rem; border-radius:.25rem; padding:.125rem .375rem; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; background:rgb(0 0 0/.7); color:#fff}
+.badge-kind.comic{background:rgb(185 28 28/.9)}
+.badge-owned{position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:.25rem; background:var(--ok); color:#fff; padding:.25rem; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.05em}
+.badge-owned svg{width:.75rem; height:.75rem}
+.badge-wish{position:absolute; left:0; right:0; bottom:0; background:var(--accent-strong); color:var(--on-accent); text-align:center; padding:.25rem; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.05em}
+.card-title{margin-top:.375rem; display:block; font-size:13px; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card-sub{display:block; font-size:.75rem; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.btn-quick{margin-top:.375rem; width:100%; display:flex; align-items:center; justify-content:center; gap:.25rem; background:var(--surface-2); border-radius:.5rem; padding:.375rem; font-size:.75rem; font-weight:800; color:var(--text); min-height:2rem}
+.btn-quick svg{width:.875rem; height:.875rem}
+.btn-quick:disabled{opacity:.5}
+
+.spine{display:flex; aspect-ratio:2/3; width:100%; flex-direction:column; justify-content:space-between; overflow:hidden; padding:.5rem}
+.spine.manga{background:#292524; color:#fef3c7}
+.spine.comic{background:#7f1d1d; color:#fef2f2}
+.spine .k{font-family:"Archivo Narrow",sans-serif; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.15em; opacity:.7}
+.spine .t{font-family:"Archivo",sans-serif; font-size:13px; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden}
+.spine .bar{height:4px; width:2rem; border-radius:2px; background:currentColor; opacity:.5}
+
+.series-group{margin-top:1.75rem}
+.series-head{display:flex; align-items:center; gap:.75rem; border-bottom:2px solid var(--border); padding-bottom:.5rem}
+.series-head .info{min-width:0; flex:1}
+.series-head h3{font-family:"Archivo",sans-serif; font-size:1.125rem; font-weight:800; line-height:1.25; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.series-head p{margin:0; font-size:.75rem; font-weight:600; color:var(--dim)}
+.btn-tomos{flex-shrink:0; display:flex; align-items:center; gap:.375rem; background:var(--surface-2); border-radius:999px; padding:.5rem .75rem; font-family:"Archivo",sans-serif; font-size:13px; font-weight:800; color:var(--text)}
+.btn-tomos svg{width:1rem; height:1rem}
+.series-group .grid-cards{margin-top:.75rem}
+
+.seg{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:.25rem; margin-top:1rem}
+.seg button{border-radius:999px; padding:.5rem; font-family:"Archivo",sans-serif; font-size:.875rem; font-weight:800; color:var(--dim)}
+.seg button[aria-pressed="true"]{background:var(--text); color:var(--bg)}
+.cat-h{font-family:"Archivo Narrow",sans-serif; margin:1.5rem 0 0; font-size:.875rem; font-weight:700; text-transform:uppercase; letter-spacing:.18em; color:var(--dim)}
+.link-back{margin-top:.5rem; font-size:.875rem; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:4px; padding:.25rem 0}
+.skeletons{margin-top:1rem; display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem}
+@media (min-width:640px){ .skeletons{grid-template-columns:repeat(4,1fr)} }
+.skeletons div{aspect-ratio:2/3; border-radius:.5rem; background:var(--surface-2); animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.center-msg{padding:2.5rem 0; text-align:center}
+.center-msg p{margin:0 auto; max-width:24rem; font-weight:600}
+.center-msg .btn-primary{margin-top:.75rem; border-radius:.75rem}
+
+.sheet-backdrop{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center}
+@media (min-width:640px){ .sheet-backdrop{align-items:center; padding:1rem} }
+.sheet-scrim{position:absolute; inset:0; background:rgb(0 0 0/.6); border:none; padding:0}
+.sheet{
+  position:relative; width:100%; max-width:32rem; max-height:92dvh; overflow-y:auto;
+  background:var(--surface); color:var(--text); border-radius:1.5rem 1.5rem 0 0; padding:1.25rem;
+  padding-bottom:max(1.25rem, env(safe-area-inset-bottom,0px)); box-shadow:0 20px 50px rgb(0 0 0/.35);
+}
+@media (min-width:640px){ .sheet{border-radius:1.5rem} }
+.sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; margin-bottom:1rem}
+.sheet-head h2{font-family:"Archivo",sans-serif; font-size:1.25rem; font-weight:800; line-height:1.25; margin:0}
+.btn-close{flex-shrink:0; width:2.25rem; height:2.25rem; border-radius:999px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; padding:0}
+.btn-close svg{width:1rem; height:1rem}
+
+.detail-flex{display:flex; gap:1rem}
+.detail-cover{width:7rem; flex-shrink:0; overflow:hidden; border-radius:.5rem; box-shadow:var(--shadow); align-self:flex-start}
+.detail-meta{min-width:0; flex:1; font-size:.875rem}
+.detail-meta .title{font-family:"Archivo",sans-serif; font-size:1.125rem; font-weight:800; line-height:1.3; margin:0 0 .375rem}
+.detail-meta p{margin:.3rem 0; overflow-wrap:anywhere}
+.detail-meta .k{font-weight:600; color:var(--dim)}
+.chips{display:flex; flex-wrap:wrap; gap:.25rem; padding-top:.25rem}
+.chips span{background:var(--surface-2); border-radius:999px; padding:.125rem .5rem; font-size:.75rem; font-weight:600}
+.source-line{padding-top:.25rem; font-size:.75rem; color:var(--dim)}
+.synopsis{margin:1rem 0 0; font-size:.875rem; line-height:1.65}
+.flag-owned{margin-top:1rem; display:flex; align-items:center; gap:.5rem; background:var(--ok-bg); color:var(--ok); border-radius:.75rem; padding:.75rem; font-size:.875rem; font-weight:700}
+.flag-owned svg{width:1rem; height:1rem; flex-shrink:0}
+.flag-wish{margin-top:1rem; background:var(--surface-2); border-radius:.75rem; padding:.75rem; font-size:.875rem; font-weight:700}
+.detail-actions{margin-top:1.25rem; display:flex; flex-direction:column; gap:.5rem}
+.detail-actions .grid2{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
+.detail-actions .grid-add{display:grid; grid-template-columns:1fr auto; gap:.5rem}
+.btn-heart{display:flex; align-items:center; gap:.5rem; border:1px solid var(--border); border-radius:.75rem; padding:.5rem 1rem; font-family:"Archivo",sans-serif; font-weight:700; background:var(--surface)}
+.btn-heart svg{width:1rem; height:1rem}
+
+form.item-form{display:flex; flex-direction:column; gap:.75rem}
+.field{display:block}
+.field > span{display:block; margin-bottom:.25rem; font-size:13px; font-weight:600; color:var(--dim)}
+.field input{
+  width:100%; border:1px solid var(--border); background:var(--surface); border-radius:.75rem;
+  padding:.5rem .75rem; font-size:15px; color:var(--text); outline:none;
+}
+.field input:focus{border-color:var(--accent)}
+.form-grid2{display:grid; grid-template-columns:1fr 110px; gap:.75rem}
+.form-grid2b{display:grid; grid-template-columns:1fr 1fr; gap:.75rem}
+.toggle2{display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border:1px solid var(--border); border-radius:.75rem}
+.toggle2 button{padding:.5rem .25rem; font-size:.875rem; font-weight:700; background:var(--surface); color:var(--dim)}
+.toggle2 button[aria-pressed="true"]{background:var(--accent-strong); color:var(--on-accent)}
+.form-error{font-size:.875rem; font-weight:500; color:var(--danger); margin:0}
+.dup-box{background:var(--danger-bg); border-radius:.75rem; padding:.75rem; font-size:.875rem}
+.dup-box .t{font-family:"Archivo",sans-serif; font-weight:800; color:var(--danger); margin:0}
+.dup-box p{margin:.25rem 0 0}
+.dup-box button{margin-top:.5rem; background:var(--danger); color:#fff; border-radius:.5rem; padding:.5rem .75rem; font-size:.875rem; font-weight:700}
+.dup-box button:disabled{opacity:.5}
+
+.vol-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; margin-top:1rem}
+@media (min-width:640px){ .vol-grid{grid-template-columns:repeat(6,1fr)} }
+.vol-cell{
+  position:relative; height:3rem; display:flex; align-items:center; justify-content:center;
+  border-radius:.75rem; font-family:"Archivo",sans-serif; font-size:1rem; font-weight:800;
+  background:var(--surface-2); color:var(--dim); padding:0;
+}
+.vol-cell.owned{background:var(--accent-strong); color:var(--on-accent)}
+.vol-cell.wished{border:2px dashed var(--accent); color:var(--accent); background:transparent}
+.vol-cell svg{position:absolute; top:.25rem; right:.25rem; width:.75rem; height:.75rem}
+.series-top{display:flex; align-items:center; gap:1rem}
+.series-top .cover{width:4rem; flex-shrink:0; overflow:hidden; border-radius:.5rem; box-shadow:var(--shadow)}
+.series-top .big{font-family:"Archivo",sans-serif; font-size:1.125rem; font-weight:800; line-height:1.3; margin:0}
+.series-top .small{margin:.125rem 0 0; font-size:.875rem; color:var(--dim)}
+.series-top .save-state{margin:.25rem 0 0; font-size:.75rem; font-weight:600; color:var(--dim)}
+.series-top .wish-note{margin:.25rem 0 0; display:flex; align-items:center; gap:.25rem; font-size:.75rem; font-weight:600; color:var(--accent)}
+.series-top .wish-note svg{width:.875rem; height:.875rem}
+.missing-box{margin-top:1rem; border-radius:.75rem; padding:.75rem; font-size:.875rem; background:var(--surface-2)}
+.missing-box.ok{background:var(--ok-bg); color:var(--ok); font-weight:700}
+.missing-box .t{font-family:"Archivo",sans-serif; font-weight:800}
+.shortcuts{margin-top:1rem; display:flex; flex-wrap:wrap; align-items:flex-end; gap:.5rem}
+.shortcuts .grp{display:flex; align-items:flex-end; gap:.5rem}
+.shortcuts input{
+  width:6rem; border:1px solid var(--border); background:var(--surface); border-radius:.75rem;
+  padding:.5rem .75rem; font-size:15px; color:var(--text); outline:none;
+}
+.shortcuts .btn-outline{padding:.5rem .75rem; font-size:.875rem}
+.total-note{margin:.375rem 0 0; font-size:.75rem; color:var(--dim)}
+.confirm-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; text-align:center; margin:1rem 0}
+.confirm-stats div{background:var(--surface-2); border-radius:.75rem; padding:.75rem .25rem}
+.confirm-stats .n{font-family:"Archivo",sans-serif; font-size:1.25rem; font-weight:900; margin:0}
+.confirm-stats .l{font-size:.75rem; font-weight:600; color:var(--dim); margin:0}
+footer.foot{max-width:48rem; margin:0 auto; padding:0 1rem 2rem; font-size:.8rem; color:var(--dim); line-height:1.6}
+footer.foot strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="tabs" role="tablist" aria-label="Secciones de Tomodex">
+      <button type="button" role="tab" id="tab-coleccion" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Mi estantería
+      </button>
+      <button type="button" role="tab" id="tab-catalogo" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        Catálogo
+      </button>
+    </div>
+    <button type="button" class="btn-add" id="btn-add-top" aria-label="Añadir un tomo a mano">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap notice hidden" id="notice" role="status">
+  <p><span id="notice-text"></span>
+  <button type="button" id="notice-close" aria-label="Descartar aviso">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button></p>
+</div>
+
+<main class="wrap" id="view-coleccion">
+  <section class="block" aria-label="Comprobar si ya tienes un tomo" style="padding-top:1.25rem">
+    <h1 class="hero fd">¿Lo tengo <span class="acc">ya?</span></h1>
+    <p class="lede">Estás en la tienda, tomo en la mano. Compruébalo aquí antes de pagar dos veces por lo mismo.</p>
+    <form class="searchrow" id="check-form">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+        <input class="input-big" id="check-text" aria-label="Título o serie a comprobar" placeholder="One Piece, Batman, Berserk…" autocomplete="off" />
+      </div>
+      <input class="input-vol" id="check-volume" aria-label="Número de tomo a comprobar (opcional)" inputmode="numeric" placeholder="Tomo" />
+      <button type="submit" class="btn-primary">Mirar</button>
+    </form>
+    <div class="check-result" id="check-result" aria-live="polite"></div>
+  </section>
+
+  <div class="shelf-strip hidden" id="shelf-strip" aria-label="Tu estantería"></div>
+
+  <section class="stats hidden" id="stats" aria-label="Resumen de tu colección"></section>
+
+  <section class="backup" aria-label="Copia de seguridad de tu colección">
+    <h2 class="fd">Tu copia en JSON</h2>
+    <p>Tu colección se guarda en este navegador. Descarga tu copia en JSON para tenerla a salvo o pasarla a otro dispositivo, e impórtala cuando la necesites: al importar se te pedirá confirmación antes de sustituir lo que haya.</p>
+    <div class="row">
+      <button type="button" class="btn-outline" id="btn-export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Descargar copia JSON
+      </button>
+      <button type="button" class="btn-outline" id="btn-import">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        Importar copia JSON
+      </button>
+      <input type="file" id="import-file" accept=".json,application/json" class="hidden" aria-label="Elegir el archivo JSON de tu copia" />
+    </div>
+    <p>¿Quieres publicarla tú mismo gratis? Esta página es un único archivo HTML: súbelo como <strong>index.html</strong> a un repositorio de GitHub y activa GitHub Pages, y funcionará igual, sin servidor y sin cuentas.</p>
+  </section>
+
+  <section aria-label="Tu colección">
+    <div class="filters">
+      <div class="pill-group" role="group" aria-label="Filtrar por estado" id="filter-status">
+        <button type="button" data-status="owned" aria-pressed="true">Estantería</button>
+        <button type="button" data-status="wishlist" aria-pressed="false">Deseos</button>
+      </div>
+      <div class="pill-group dark" role="group" aria-label="Filtrar por tipo" id="filter-kind">
+        <button type="button" data-kind="all" aria-pressed="true">Todos</button>
+        <button type="button" data-kind="manga" aria-pressed="false">Manga</button>
+        <button type="button" data-kind="comic" aria-pressed="false">Cómic</button>
+      </div>
+      <button type="button" class="pill-single" id="filter-recent" aria-pressed="false">Recientes</button>
+    </div>
+    <input class="input-search" id="shelf-search" aria-label="Buscar en tu colección" placeholder="Buscar por título, serie o autor…" autocomplete="off" />
+    <div id="shelf-content"></div>
+  </section>
+</main>
+
+<main class="wrap hidden" id="view-catalogo">
+  <section class="block" aria-label="Catálogo" style="padding-top:1.25rem">
+    <h1 class="hero fd">Todo el <span class="acc">catálogo</span></h1>
+    <p class="lede" id="catalog-lede">Manga desde Kitsu. Toca un título para verlo y añadirlo a tu estantería.</p>
+    <div class="seg" role="group" aria-label="Tipo de catálogo" id="catalog-kind">
+      <button type="button" data-kind="manga" aria-pressed="true">Manga</button>
+      <button type="button" data-kind="comic" aria-pressed="false">Cómics</button>
+    </div>
+    <form class="searchrow" id="catalog-form">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+        <input class="input-big" id="catalog-text" aria-label="Buscar en el catálogo" placeholder="Naruto, Berserk, Vinland Saga…" autocomplete="off" />
+      </div>
+      <button type="submit" class="btn-primary">Buscar</button>
+    </form>
+    <button type="button" class="link-back hidden" id="catalog-back">← Volver a los destacados</button>
+    <h2 class="cat-h fn" id="catalog-heading">Los manga más seguidos</h2>
+    <div id="catalog-content"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>Tomodex</strong> — tu colección vive en tu navegador y en tu copia JSON. Sin cuentas y sin nube: si cambias de móvil o de navegador, importa tu copia y sigues donde estabas.</p>
+</footer>
+
+<div id="sheet-root"></div>
+
+<script>
+"use strict";
+var LS_KEY = "tomodex-publico-coleccion-v1";
+var items = [];
+var uidSeq = 0;
+
+function uid(){
+  uidSeq += 1;
+  return "t" + Date.now().toString(36) + "-" + uidSeq + "-" + Math.floor(Math.random()*1e6).toString(36);
+}
+function loadItems(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return [];
+    var parsed = JSON.parse(raw);
+    var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+    if(!arr) return [];
+    return arr.map(sanitizeItem).filter(Boolean);
+  }catch(e){ return []; }
+}
+function saveItems(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({ app:"tomodex", version:1, items: items })); }catch(e){}
+}
+function sanitizeItem(raw){
+  if(!raw || typeof raw !== "object") return null;
+  var title = typeof raw.title === "string" ? raw.title.trim().slice(0,300) : "";
+  if(!title) return null;
+  var series = typeof raw.series === "string" && raw.series.trim() ? raw.series.trim().slice(0,300) : title;
+  var vol = raw.volume == null ? null : Number(raw.volume);
+  if(vol != null && (!Number.isFinite(vol) || vol < 0 || vol > 9999)) vol = null;
+  if(vol != null) vol = Math.floor(vol);
+  var year = raw.year == null ? null : Number(raw.year);
+  if(year != null && (!Number.isFinite(year) || year < 1800 || year > 2100)) year = null;
+  if(year != null) year = Math.floor(year);
+  var str = function(v, max){ return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null; };
+  return {
+    id: typeof raw.id === "string" && raw.id ? raw.id : (typeof raw.id === "number" ? String(raw.id) : uid()),
+    title: title,
+    series: series,
+    volume: vol,
+    kind: raw.kind === "comic" ? "comic" : "manga",
+    author: str(raw.author, 300),
+    publisher: str(raw.publisher, 200),
+    isbn: str(raw.isbn, 30),
+    coverUrl: str(raw.coverUrl, 2000),
+    year: year,
+    status: raw.status === "wishlist" ? "wishlist" : "owned",
+    source: ["manual","jikan","mangadex","kitsu","openlibrary"].indexOf(raw.source) >= 0 ? raw.source : "manual",
+    externalId: str(raw.externalId, 200),
+    createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString()
+  };
+}
+function normalizeKey(value){
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function findDuplicate(candidate, excludeId){
+  var seriesKey = normalizeKey(candidate.series);
+  var isbnKey = (candidate.isbn || "").replace(/[^0-9xX]/g, "");
+  for(var i=0;i<items.length;i++){
+    var row = items[i];
+    if(excludeId && row.id === excludeId) continue;
+    if(row.status !== "owned") continue;
+    var rowIsbn = (row.isbn || "").replace(/[^0-9xX]/g, "");
+    if(isbnKey && rowIsbn && isbnKey === rowIsbn) return row;
+    if(candidate.volume != null && row.volume === candidate.volume && normalizeKey(row.series) === seriesKey) return row;
+  }
+  return null;
+}
+function totals(){
+  var owned = items.filter(function(i){ return i.status === "owned"; });
+  return {
+    owned: owned.length,
+    wishlist: items.length - owned.length,
+    series: new Set(owned.map(function(r){ return normalizeKey(r.series); })).size,
+    manga: owned.filter(function(r){ return r.kind === "manga"; }).length,
+    comics: owned.filter(function(r){ return r.kind === "comic"; }).length
+  };
+}
+function ownedFlagFor(cat){
+  var byExternal = null, byName = null;
+  for(var i=0;i<items.length;i++){
+    var r = items[i];
+    if(r.externalId && cat.externalId && r.externalId === cat.externalId && r.source === cat.source) byExternal = r;
+    if(normalizeKey(r.series) === normalizeKey(cat.title) || normalizeKey(r.title) === normalizeKey(cat.title)) byName = byName || r;
+  }
+  var m = byExternal || byName;
+  return m ? m.status : null;
+}
+</script>
+<script>
+"use strict";
+var ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+  pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>'
+};
+function coverHTML(coverUrl, title, kind){
+  if(coverUrl){
+    return '<img src="' + esc(coverUrl) + '" alt="Portada de ' + esc(title) + '" loading="lazy" onerror="this.outerHTML=window.__spine(this.dataset.t,this.dataset.k)" data-t="' + esc(title) + '" data-k="' + kind + '" />';
+  }
+  return spineHTML(title, kind);
+}
+function spineHTML(title, kind){
+  return '<span class="spine ' + kind + '" role="img" aria-label="Sin portada: ' + esc(title) + '"><span class="k">' + (kind === "manga" ? "Manga" : "Cómic") + '</span><span class="t">' + esc(title) + '</span><span class="bar"></span></span>';
+}
+window.__spine = function(title, kind){ return spineHTML(title, kind); };
+
+var noticeTimer = null;
+function notify(msg){
+  var box = document.getElementById("notice");
+  document.getElementById("notice-text").textContent = msg;
+  box.classList.remove("hidden");
+  if(noticeTimer) clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(function(){ box.classList.add("hidden"); }, 6000);
+}
+
+var sheetRoot = document.getElementById("sheet-root");
+function openSheet(title, innerHTML){
+  sheetRoot.innerHTML =
+    '<div class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+      '<button type="button" class="sheet-scrim" aria-label="Cerrar" data-close="1"></button>' +
+      '<div class="sheet"><div class="sheet-head"><h2 class="fd">' + esc(title) + '</h2>' +
+      '<button type="button" class="btn-close" aria-label="Cerrar ventana" data-close="1">' + ICONS.x + '</button></div>' +
+      '<div class="sheet-body">' + innerHTML + '</div></div></div>';
+  var scrim = sheetRoot.querySelector(".sheet-scrim");
+  var closeBtn = sheetRoot.querySelector(".btn-close");
+  if(scrim) scrim.addEventListener("click", closeSheet);
+  if(closeBtn) closeBtn.addEventListener("click", closeSheet);
+  document.body.style.overflow = "hidden";
+}
+function closeSheet(){
+  sheetRoot.innerHTML = "";
+  document.body.style.overflow = "";
+}
+function sheetBody(){ return sheetRoot.querySelector(".sheet-body"); }
+
+var ui = {
+  view: "coleccion",
+  statusFilter: "owned",
+  kindFilter: "all",
+  shelfSearch: "",
+  sortRecent: false,
+  catalogKind: "manga",
+  catalogSearch: null
+};
+
+function sortedShelf(list){
+  return list.slice().sort(function(a,b){
+    var sa = normalizeKey(a.series), sb = normalizeKey(b.series);
+    if(sa < sb) return -1; if(sa > sb) return 1;
+    var va = a.volume == null ? 9999 : a.volume, vb = b.volume == null ? 9999 : b.volume;
+    if(va !== vb) return va - vb;
+    return String(b.createdAt).localeCompare(String(a.createdAt));
+  });
+}
+function visibleItems(){
+  var list = items.filter(function(i){ return i.status === ui.statusFilter; });
+  if(ui.kindFilter !== "all") list = list.filter(function(i){ return i.kind === ui.kindFilter; });
+  var q = ui.shelfSearch.trim().toLowerCase();
+  if(q){
+    list = list.filter(function(i){
+      return i.title.toLowerCase().indexOf(q) >= 0 || i.series.toLowerCase().indexOf(q) >= 0 || (i.author || "").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  if(ui.sortRecent) list = list.slice().sort(function(a,b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  else list = sortedShelf(list);
+  return list;
+}
+function itemCardHTML(item){
+  return '<li><button type="button" class="card-btn" data-open-item="' + esc(item.id) + '" aria-label="Ver ' + esc(item.title) + (item.volume != null ? ", tomo " + item.volume : "") + '">' +
+    '<span class="cover-frame">' + coverHTML(item.coverUrl, item.title, item.kind) +
+    (item.volume != null ? '<span class="badge-vol">T. ' + item.volume + '</span>' : '') +
+    '<span class="badge-kind' + (item.kind === "comic" ? " comic" : "") + '">' + (item.kind === "manga" ? "Manga" : "Cómic") + '</span></span>' +
+    '<span class="card-title">' + esc(item.series) + '</span>' +
+    '<span class="card-sub">' + esc(item.author || item.publisher || "") + '</span></button></li>';
+}
+function renderCollection(){
+  var t = totals();
+  var strip = document.getElementById("shelf-strip");
+  var ownedSorted = sortedShelf(items.filter(function(i){ return i.status === "owned"; }));
+  if(ownedSorted.length){
+    strip.classList.remove("hidden");
+    strip.innerHTML = ownedSorted.slice(0, 7).map(function(item){
+      return '<button type="button" data-open-item="' + esc(item.id) + '" aria-label="Ver ' + esc(item.title) + '">' + coverHTML(item.coverUrl, item.title, item.kind) + '</button>';
+    }).join("");
+  } else strip.classList.add("hidden");
+
+  var stats = document.getElementById("stats");
+  if(t.owned + t.wishlist > 0){
+    stats.classList.remove("hidden");
+    stats.innerHTML = [
+      { n: t.owned, l: "tomos" }, { n: t.series, l: "series" }, { n: t.manga, l: "manga" }, { n: t.comics, l: "cómics" }
+    ].map(function(s){ return '<div><p class="n fd">' + s.n + '</p><p class="l">' + s.l + '</p></div>'; }).join("");
+  } else stats.classList.add("hidden");
+
+  document.querySelectorAll("#filter-status button").forEach(function(b){
+    var active = b.getAttribute("data-status") === ui.statusFilter;
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+    if(b.getAttribute("data-status") === "owned") b.textContent = "Estantería (" + t.owned + ")";
+    else b.textContent = "Deseos (" + t.wishlist + ")";
+  });
+
+  var content = document.getElementById("shelf-content");
+  var vis = visibleItems();
+  if(items.length === 0){
+    content.innerHTML = '<div class="empty"><p class="t fd">' + (ui.statusFilter === "owned" ? "Tu estantería está vacía (de momento)" : "Aún no quieres nada. Raro.") + '</p>' +
+      '<p>Añade tu primer tomo con el botón + o búscalo en el Catálogo y añádelo desde ahí: portada, autor e ISBN se rellenan solos. Si ya tienes una copia JSON de otro dispositivo, impórtala arriba.</p>' +
+      '<div class="row"><button type="button" class="btn-primary" style="border-radius:.75rem" data-action="add-manual">Añadir a mano</button>' +
+      '<button type="button" class="btn-outline" data-action="go-catalog">Ir al catálogo</button></div></div>';
+    return;
+  }
+  if(vis.length === 0){
+    content.innerHTML = '<div class="empty"><p class="t fd">Nada con esos filtros</p><p>Prueba con otro título o quita algún filtro.</p></div>';
+    return;
+  }
+  if(ui.sortRecent){
+    content.innerHTML = '<ul class="grid-cards">' + vis.map(itemCardHTML).join("") + '</ul>';
+    return;
+  }
+  var groups = [], byKey = {};
+  vis.forEach(function(item){
+    var k = normalizeKey(item.series);
+    if(!byKey[k]){ byKey[k] = { series: item.series, items: [] }; groups.push(byKey[k]); }
+    byKey[k].items.push(item);
+  });
+  content.innerHTML = groups.map(function(g){
+    var numbered = g.items.filter(function(i){ return i.volume != null; }).length;
+    var rep = g.items[0];
+    return '<section class="series-group" aria-label="Serie ' + esc(g.series) + '"><div class="series-head"><div class="info"><h3 class="fd">' + esc(g.series) + '</h3><p>' +
+      (ui.statusFilter === "owned" ? g.items.length + " tomo" + (g.items.length === 1 ? "" : "s") + " en tu estantería" : g.items.length + " en tu lista de deseos") + '</p></div>' +
+      (ui.statusFilter === "owned" ? '<button type="button" class="btn-tomos" data-open-series="' + esc(rep.id) + '" aria-label="Abrir la cuadrícula de tomos de ' + esc(g.series) + '">' + ICONS.grid + ' Tomos' + (numbered > 0 ? " (" + numbered + ")" : "") + '</button>' : '') +
+      '</div><ul class="grid-cards">' + g.items.map(itemCardHTML).join("") + '</ul></section>';
+  }).join("");
+}
+function getItem(id){ for(var i=0;i<items.length;i++) if(items[i].id === id) return items[i]; return null; }
+</script>
+<script>
+"use strict";
+function openItemDetail(item){
+  var rows = "";
+  function row(k, v){ return v ? '<p><span class="k">' + k + ' </span>' + esc(v) + '</p>' : ""; }
+  var title = item.volume != null ? item.series + " · Tomo " + item.volume : item.title;
+  var html =
+    '<div class="detail-flex"><div class="detail-cover">' + coverHTML(item.coverUrl, item.title, item.kind) + '</div>' +
+    '<div class="detail-meta"><p class="title fd">' + esc(item.title) + '</p>' +
+    row("Autor/a", item.author) + row("Editorial", item.publisher) +
+    (item.year != null ? row("Año", String(item.year)) : "") + row("ISBN", item.isbn) +
+    '<p><span class="k">Estado </span>' + (item.status === "owned" ? "En tu estantería" : "En tu lista de deseos") + '</p>' +
+    '</div></div>' +
+    '<div class="detail-actions">' +
+      '<button type="button" class="btn-outline accented" id="d-series">' + ICONS.grid + ' Cuadrícula de tomos de la serie</button>' +
+      (item.status === "wishlist"
+        ? '<button type="button" class="btn-primary block" id="d-toggle">Ya lo he comprado</button>'
+        : '<button type="button" class="btn-outline" id="d-toggle">Mover a la lista de deseos</button>') +
+      '<div class="grid2">' +
+        '<button type="button" class="btn-outline" id="d-edit">' + ICONS.pencil + ' Editar</button>' +
+        '<button type="button" class="btn-ghost-danger" id="d-delete">' + ICONS.trash + ' Eliminar</button>' +
+      '</div><p class="form-error hidden" id="d-error"></p></div>';
+  openSheet(title, html);
+  document.getElementById("d-series").addEventListener("click", function(){ openSeriesForItem(item); });
+  document.getElementById("d-toggle").addEventListener("click", function(){
+    item.status = item.status === "wishlist" ? "owned" : "wishlist";
+    saveItems(); renderCollection(); refreshCatalogFlags();
+    notify(item.status === "owned" ? "«" + item.title + "» ya es tuyo. ¡A la estantería!" : "«" + item.title + "» vuelve a tu lista de deseos.");
+    closeSheet();
+  });
+  document.getElementById("d-edit").addEventListener("click", function(){ openItemForm(item); });
+  var delBtn = document.getElementById("d-delete");
+  delBtn.addEventListener("click", function(){
+    if(delBtn.getAttribute("data-confirm") === "1"){
+      items = items.filter(function(i){ return i.id !== item.id; });
+      saveItems(); renderCollection(); refreshCatalogFlags();
+      notify("«" + item.title + "» eliminado.");
+      closeSheet();
+    } else {
+      delBtn.setAttribute("data-confirm", "1");
+      delBtn.className = "btn-danger-solid";
+      delBtn.textContent = "Confirmar borrado";
+    }
+  });
+}
+
+function formHTML(f){
+  function toggle(name, options, current){
+    return '<div class="toggle2" role="group" data-toggle="' + name + '">' + options.map(function(o){
+      return '<button type="button" data-value="' + o[0] + '" aria-pressed="' + (current === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  return '<form class="item-form" id="item-form" novalidate>' +
+    '<label class="field"><span>Título *</span><input id="f-title" value="' + esc(f.title) + '" placeholder="Ej.: One Piece" /></label>' +
+    '<p class="form-error hidden" id="f-title-error">Escribe el título del tomo.</p>' +
+    '<div class="form-grid2">' +
+      '<label class="field"><span>Serie / colección</span><input id="f-series" value="' + esc(f.series) + '" placeholder="Si es la misma, déjalo vacío" /></label>' +
+      '<label class="field"><span>Tomo nº</span><input id="f-volume" value="' + esc(f.volume) + '" placeholder="3" inputmode="numeric" /></label>' +
+    '</div>' +
+    '<div class="form-grid2b">' +
+      '<div class="field"><span>Tipo</span>' + toggle("kind", [["manga","Manga"],["comic","Cómic"]], f.kind) + '</div>' +
+      '<div class="field"><span>Estado</span>' + toggle("status", [["owned","Lo tengo"],["wishlist","Lo quiero"]], f.status) + '</div>' +
+    '</div>' +
+    '<div class="form-grid2b">' +
+      '<label class="field"><span>Autor/a</span><input id="f-author" value="' + esc(f.author) + '" placeholder="Eiichiro Oda" /></label>' +
+      '<label class="field"><span>Editorial</span><input id="f-publisher" value="' + esc(f.publisher) + '" placeholder="Planeta Cómic" /></label>' +
+    '</div>' +
+    '<div class="form-grid2b">' +
+      '<label class="field"><span>ISBN (código de barras)</span><input id="f-isbn" value="' + esc(f.isbn) + '" placeholder="978-…" inputmode="numeric" /></label>' +
+      '<label class="field"><span>Año</span><input id="f-year" value="' + esc(f.year) + '" placeholder="2024" inputmode="numeric" /></label>' +
+    '</div>' +
+    '<label class="field"><span>URL de la portada (opcional)</span><input id="f-cover" value="' + esc(f.coverUrl) + '" placeholder="https://…" inputmode="url" /></label>' +
+    '<div id="f-dup"></div>' +
+    '<p class="form-error hidden" id="f-error"></p>' +
+    '<button type="submit" class="btn-primary block" id="f-submit">' + (f.editing ? "Guardar cambios" : (f.status === "wishlist" ? "Añadir a deseos" : "Añadir a mi estantería")) + '</button>' +
+  '</form>';
+}
+function wireToggles(root, state){
+  root.querySelectorAll("[data-toggle]").forEach(function(group){
+    var name = group.getAttribute("data-toggle");
+    group.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        state[name] = b.getAttribute("data-value");
+        group.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        if(name === "status" && !state.editing){
+          var sb = document.getElementById("f-submit");
+          if(sb) sb.textContent = state.status === "wishlist" ? "Añadir a deseos" : "Añadir a mi estantería";
+        }
+      });
+    });
+  });
+}
+function openItemForm(existing, prefill){
+  var state = {
+    editing: existing ? existing.id : null,
+    kind: existing ? existing.kind : (prefill && prefill.kind) || "manga",
+    status: existing ? existing.status : (prefill && prefill.status) || "owned"
+  };
+  var f = {
+    editing: !!existing,
+    title: existing ? existing.title : (prefill && prefill.title) || "",
+    series: existing ? existing.series : (prefill && prefill.series) || "",
+    volume: existing && existing.volume != null ? String(existing.volume) : (prefill && prefill.volume) || "",
+    author: existing ? (existing.author || "") : (prefill && prefill.author) || "",
+    publisher: existing ? (existing.publisher || "") : (prefill && prefill.publisher) || "",
+    isbn: existing ? (existing.isbn || "") : (prefill && prefill.isbn) || "",
+    year: existing && existing.year != null ? String(existing.year) : (prefill && prefill.year) || "",
+    coverUrl: existing ? (existing.coverUrl || "") : (prefill && prefill.coverUrl) || "",
+    kind: state.kind, status: state.status
+  };
+  openSheet(existing ? "Editar tomo" : "Añadir un tomo", formHTML(f));
+  wireToggles(sheetBody(), state);
+  var pendingCandidate = null;
+  function collect(){
+    var title = document.getElementById("f-title").value.trim();
+    var seriesRaw = document.getElementById("f-series").value.trim();
+    var volRaw = document.getElementById("f-volume").value.trim();
+    var yearRaw = document.getElementById("f-year").value.trim();
+    return {
+      title: title,
+      series: seriesRaw || title,
+      volume: volRaw ? Number(volRaw) : null,
+      kind: state.kind,
+      status: state.status,
+      author: document.getElementById("f-author").value.trim() || null,
+      publisher: document.getElementById("f-publisher").value.trim() || null,
+      isbn: document.getElementById("f-isbn").value.trim() || null,
+      year: yearRaw ? Number(yearRaw) : null,
+      coverUrl: document.getElementById("f-cover").value.trim() || null
+    };
+  }
+  function save(candidate){
+    if(state.editing){
+      var it = getItem(state.editing);
+      if(it){ Object.assign(it, candidate); }
+      saveItems(); renderCollection(); refreshCatalogFlags();
+      notify("«" + candidate.title + "» actualizado.");
+      closeSheet();
+      return;
+    }
+    var created = sanitizeItem(Object.assign({}, candidate, {
+      id: uid(), source: "manual", externalId: null, createdAt: new Date().toISOString()
+    }));
+    items.push(created);
+    saveItems(); renderCollection(); refreshCatalogFlags();
+    notify(candidate.status === "wishlist" ? "«" + candidate.title + "» está en tu lista de deseos." : "«" + candidate.title + "» añadido a tu estantería.");
+    closeSheet();
+  }
+  document.getElementById("item-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var candidate = collect();
+    var titleError = document.getElementById("f-title-error");
+    if(!candidate.title){ titleError.classList.remove("hidden"); return; }
+    titleError.classList.add("hidden");
+    document.getElementById("f-dup").innerHTML = "";
+    if(!state.editing && candidate.status === "owned"){
+      var dup = findDuplicate(candidate, null);
+      if(dup){
+        pendingCandidate = candidate;
+        document.getElementById("f-dup").innerHTML =
+          '<div class="dup-box" role="alert"><p class="t fd">¡Ojo, parece repetido!</p>' +
+          '<p>Ya tienes en tu estantería «' + esc(dup.series) + '»' + (dup.volume != null ? ", tomo " + dup.volume : "") + '. Es justo lo que Tomodex quiere evitarte.</p>' +
+          '<button type="button" id="f-dup-force">Es otra edición — añadir de todos modos</button></div>';
+        document.getElementById("f-dup-force").addEventListener("click", function(){ if(pendingCandidate) save(pendingCandidate); });
+        return;
+      }
+    }
+    save(candidate);
+  });
+  var titleInput = document.getElementById("f-title");
+  if(titleInput) titleInput.focus();
+}
+
+function seriesMetaFromItem(item){
+  return {
+    title: item.series, kind: item.kind, author: item.author, publisher: item.publisher,
+    coverUrl: item.coverUrl, year: item.year, source: item.source, externalId: item.externalId, knownTotal: null
+  };
+}
+function seriesMetaFromCatalog(cat){
+  return {
+    title: cat.title, kind: cat.source === "openlibrary" ? "comic" : "manga", author: cat.author,
+    publisher: cat.publisher, coverUrl: cat.coverUrl, year: cat.year,
+    source: cat.source, externalId: cat.externalId, knownTotal: cat.volumes
+  };
+}
+function openSeriesForItem(item){ openSeriesGrid(item.series, seriesMetaFromItem(item)); }
+function openSeriesForCatalog(cat){ openSeriesGrid(cat.title, seriesMetaFromCatalog(cat)); }
+
+var seriesState = null;
+function openSeriesGrid(series, meta){
+  var key = normalizeKey(series);
+  var mine = items.filter(function(i){ return normalizeKey(i.series) === key; });
+  var rep = mine[0] || null;
+  seriesState = {
+    series: series, meta: meta, key: key,
+    selected: new Set(mine.filter(function(i){ return i.status === "owned" && i.volume != null; }).map(function(i){ return i.volume; })),
+    wishSet: new Set(mine.filter(function(i){ return i.status === "wishlist" && i.volume != null; }).map(function(i){ return i.volume; })),
+    knownTotal: meta.knownTotal || null,
+    totalEdit: null,
+    initialCount: mine.filter(function(i){ return i.status === "owned" && i.volume != null; }).length,
+    rep: rep
+  };
+  renderSeriesGrid();
+}
+function seriesTotal(){
+  var s = seriesState;
+  var maxSel = s.selected.size ? Math.max.apply(null, Array.from(s.selected)) : 0;
+  var maxOwned = 0;
+  items.forEach(function(i){
+    if(normalizeKey(i.series) === s.key && i.status === "owned" && i.volume != null && i.volume > maxOwned) maxOwned = i.volume;
+  });
+  return Math.min(999, Math.max(s.totalEdit || 0, s.knownTotal || 0, maxOwned, maxSel, 12));
+}
+function persistSeriesSelection(){
+  var s = seriesState;
+  var mine = items.filter(function(i){ return normalizeKey(i.series) === s.key; });
+  var rep = s.rep || mine[0] || null;
+  var want = s.selected;
+  items = items.filter(function(row){
+    if(normalizeKey(row.series) !== s.key) return true;
+    if(row.status === "owned" && row.volume != null && !want.has(row.volume)) return false;
+    return true;
+  });
+  var covered = new Set();
+  items.forEach(function(row){
+    if(normalizeKey(row.series) !== s.key || row.volume == null || !want.has(row.volume)) return;
+    if(row.status === "wishlist") row.status = "owned";
+    if(row.status === "owned") covered.add(row.volume);
+  });
+  want.forEach(function(volume){
+    if(covered.has(volume)) return;
+    var created = sanitizeItem({
+      id: uid(),
+      title: s.meta.title || s.series,
+      series: s.series,
+      volume: volume,
+      kind: s.meta.kind,
+      author: s.meta.author || (rep && rep.author) || null,
+      publisher: s.meta.publisher || (rep && rep.publisher) || null,
+      isbn: null,
+      coverUrl: s.meta.coverUrl || (rep && rep.coverUrl) || null,
+      year: s.meta.year || (rep && rep.year) || null,
+      status: "owned",
+      source: s.meta.source || "manual",
+      externalId: s.meta.externalId || null,
+      createdAt: new Date().toISOString()
+    });
+    if(created) items.push(created);
+    covered.add(volume);
+  });
+  s.wishSet = new Set(items.filter(function(i){ return normalizeKey(i.series) === s.key && i.status === "wishlist" && i.volume != null; }).map(function(i){ return i.volume; }));
+  saveItems();
+  renderCollection();
+  refreshCatalogFlags();
+}
+function renderSeriesGrid(){
+  var s = seriesState;
+  if(!s) return;
+  var total = seriesTotal();
+  var coverUrl = s.meta.coverUrl || (s.rep && s.rep.coverUrl) || null;
+  var cells = "";
+  for(var n = 1; n <= total; n++){
+    var has = s.selected.has(n);
+    var wished = !has && s.wishSet.has(n);
+    cells += '<button type="button" class="vol-cell' + (has ? " owned" : wished ? " wished" : "") + '" data-vol="' + n + '" aria-pressed="' + (has ? "true" : "false") + '" aria-label="Tomo ' + n + (has ? ", lo tienes" : wished ? ", en tu lista de deseos" : ", no lo tienes") + '">' + n + (has ? ICONS.check : wished ? ICONS.heart : "") + '</button>';
+  }
+  var missing = [];
+  for(var m = 1; m <= total; m++) if(!s.selected.has(m)) missing.push(m);
+  var missingHTML = missing.length === 0
+    ? '<div class="missing-box ok">¡Serie completa! No te falta ningún tomo.</div>'
+    : '<div class="missing-box"><span class="t fd">Te faltan:</span> ' + missing.slice(0, 40).join(", ") + (missing.length > 40 ? "… y " + (missing.length - 40) + " más" : "") + '</div>';
+  var html =
+    '<div class="series-top"><div class="cover">' + coverHTML(coverUrl, s.series, s.meta.kind) + '</div>' +
+    '<div><p class="big fd">Tienes ' + s.selected.size + ' de ' + total + '</p>' +
+    '<p class="small">Toca un tomo para marcarlo como tuyo; tócalo otra vez para quitarlo. Cada toque se guarda al momento, sin formularios.</p>' +
+    '<p class="save-state">Todo guardado</p>' +
+    (s.wishSet.size ? '<p class="wish-note">' + ICONS.heart + ' = está en tu lista de deseos</p>' : '') +
+    '</div></div>' +
+    '<div class="vol-grid" role="group" aria-label="Tomos de ' + esc(s.series) + '">' + cells + '</div>' +
+    missingHTML +
+    '<div class="shortcuts">' +
+      '<div class="grp"><label class="field"><span>Tengo hasta el…</span><input id="sg-until" type="number" min="1" max="999" inputmode="numeric" placeholder="10" /></label>' +
+      '<button type="button" class="btn-outline" id="sg-mark-until">Marcar</button></div>' +
+      '<button type="button" class="btn-outline" id="sg-all">Serie completa</button>' +
+      '<button type="button" class="btn-outline" id="sg-none">Ninguno</button>' +
+    '</div>' +
+    '<div class="shortcuts">' +
+      '<label class="field"><span>Total de tomos de la serie</span><input id="sg-total" type="number" min="1" max="999" inputmode="numeric" value="' + total + '" /></label>' +
+      '<button type="button" class="btn-outline" id="sg-add10">+ Añadir tomos</button>' +
+    '</div>' +
+    '<p class="total-note">' + (s.knownTotal != null
+      ? "El catálogo conoce " + s.knownTotal + " tomos de esta serie; si tu edición tiene más, amplía el total."
+      : "El catálogo no dice cuántos tomos tiene esta serie; ajusta el total a mano si te faltan números.") + '</p>' +
+    '<button type="button" class="btn-primary block" style="margin-top:1rem" id="sg-done">Hecho</button>';
+  openSheet(s.series, html);
+  sheetBody().querySelectorAll(".vol-cell").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var n = Number(btn.getAttribute("data-vol"));
+      if(seriesState.selected.has(n)) seriesState.selected.delete(n); else seriesState.selected.add(n);
+      persistSeriesSelection();
+      renderSeriesGrid();
+    });
+  });
+  document.getElementById("sg-mark-until").addEventListener("click", function(){
+    var n = Number(document.getElementById("sg-until").value);
+    if(!Number.isFinite(n) || n < 1) return;
+    for(var i = 1; i <= Math.min(n, 999); i++) seriesState.selected.add(i);
+    if(n > seriesTotal()) seriesState.totalEdit = Math.min(n, 999);
+    persistSeriesSelection();
+    renderSeriesGrid();
+  });
+  document.getElementById("sg-all").addEventListener("click", function(){
+    var t = seriesTotal();
+    for(var i = 1; i <= t; i++) seriesState.selected.add(i);
+    persistSeriesSelection();
+    renderSeriesGrid();
+  });
+  document.getElementById("sg-none").addEventListener("click", function(){
+    seriesState.selected = new Set();
+    persistSeriesSelection();
+    renderSeriesGrid();
+  });
+  document.getElementById("sg-total").addEventListener("change", function(ev){
+    var v = Number(ev.target.value);
+    seriesState.totalEdit = Number.isFinite(v) && v > 0 ? Math.min(v, 999) : null;
+    renderSeriesGrid();
+  });
+  document.getElementById("sg-add10").addEventListener("click", function(){
+    seriesState.totalEdit = seriesTotal() + 10;
+    renderSeriesGrid();
+  });
+  document.getElementById("sg-done").addEventListener("click", function(){
+    var changed = seriesState && seriesState.selected.size !== seriesState.initialCount;
+    var name = seriesState.series, count = seriesState.selected.size;
+    closeSheet();
+    seriesState = null;
+    if(changed) notify("«" + name + "»: ahora tienes " + count + " tomo" + (count === 1 ? "" : "s") + " marcados.");
+  });
+}
+</script>
+<script>
+"use strict";
+var catalogCache = { manga: null, comics: null, mangaError: null, comicsError: null };
+var catalogCurrent = [];
+var catalogLoading = false;
+
+function pickLang(map, langs){
+  if(!map) return null;
+  for(var i=0;i<langs.length;i++){ var v = map[langs[i]]; if(v && String(v).trim()) return v; }
+  return null;
+}
+function mapKitsu(entry, catTitles){
+  if(!entry || !entry.id) return null;
+  var attrs = entry.attributes || {};
+  var titles = attrs.titles || {};
+  var title = titles.en || titles.en_us || attrs.canonicalTitle || titles.en_jp || null;
+  if(!title) return null;
+  var poster = attrs.posterImage || {};
+  var rating = attrs.averageRating != null ? Number(attrs.averageRating) : NaN;
+  var year = null;
+  if(attrs.startDate){ var y = parseInt(String(attrs.startDate).slice(0,4), 10); if(!isNaN(y)) year = y; }
+  var synopsis = null;
+  if(attrs.synopsis){
+    synopsis = String(attrs.synopsis).replace(/<[^>]*>/g, "").split("(Source:")[0].trim().slice(0,600) || null;
+  }
+  var genres = [];
+  var catRel = entry.relationships && entry.relationships.categories && entry.relationships.categories.data;
+  if(catRel && catTitles){
+    catRel.forEach(function(c){ if(catTitles[c.id]) genres.push(catTitles[c.id]); });
+  }
+  return {
+    source: "kitsu", externalId: String(entry.id), title: title,
+    author: null,
+    coverUrl: poster.large || poster.medium || poster.small || poster.original || null,
+    year: year,
+    synopsis: synopsis,
+    score: isNaN(rating) ? null : Math.round(rating) / 10,
+    volumes: attrs.volumeCount ? attrs.volumeCount : null,
+    genres: genres.slice(0,4), isbn: null, publisher: null
+  };
+}
+var KITSU_FIELDS = "include=categories&fields[categories]=title";
+function fetchKitsuList(url){
+  return fetch(url, { headers: { "accept": "application/vnd.api+json" } }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(raw){
+    var catTitles = {};
+    (raw.included || []).forEach(function(inc){
+      if(inc.type === "categories" && inc.attributes && inc.attributes.title) catTitles[inc.id] = inc.attributes.title;
+    });
+    var seen = {}, out = [];
+    (raw.data || []).forEach(function(e){
+      var m = mapKitsu(e, catTitles);
+      if(m && !seen[m.externalId]){ seen[m.externalId] = 1; out.push(m); }
+    });
+    return out;
+  });
+}
+function fetchJikanList(url){
+  return fetch(url, { headers: { "accept": "application/json" } }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(raw){
+    var seen = {}, out = [];
+    (raw.data || []).forEach(function(e){
+      if(!e.mal_id || !e.title || seen[e.mal_id]) return;
+      seen[e.mal_id] = 1;
+      var fromYear = e.published && e.published.from ? new Date(e.published.from).getFullYear() : null;
+      out.push({
+        source: "jikan", externalId: String(e.mal_id),
+        title: e.title_english || e.title,
+        author: (e.authors || []).map(function(a){ return a.name; }).filter(Boolean).join(", ") || null,
+        coverUrl: (e.images && e.images.jpg && (e.images.jpg.large_image_url || e.images.jpg.image_url)) || null,
+        year: e.year != null ? e.year : (fromYear && !isNaN(fromYear) ? fromYear : null),
+        synopsis: e.synopsis ? String(e.synopsis).slice(0,600) : null,
+        score: e.score != null ? e.score : null,
+        volumes: e.volumes != null ? e.volumes : null,
+        genres: (e.genres || []).map(function(g){ return g.name; }).filter(Boolean).slice(0,4),
+        isbn: null, publisher: null
+      });
+    });
+    return out;
+  });
+}
+function fetchTopManga(){
+  return fetchKitsuList("https://kitsu.io/api/edge/trending/manga?limit=24&" + KITSU_FIELDS)
+    .catch(function(){ return fetchJikanList("https://api.jikan.moe/v4/top/manga?limit=24&filter=bypopularity"); });
+}
+function fetchMangaSearch(q){
+  return fetchKitsuList("https://kitsu.io/api/edge/manga?filter[text]=" + encodeURIComponent(q) + "&page[limit]=24&sort=-favoritesCount&" + KITSU_FIELDS)
+    .catch(function(){ return fetchJikanList("https://api.jikan.moe/v4/manga?q=" + encodeURIComponent(q) + "&limit=24&order_by=members&sort=desc&sfw=true"); });
+}
+function mapOpenLibrary(doc){
+  if(!doc || !doc.key || !doc.title) return null;
+  var isbns = doc.isbn || [];
+  var isbn13 = null;
+  for(var i=0;i<isbns.length;i++){ if((isbns[i].indexOf("978") === 0 || isbns[i].indexOf("979") === 0) && isbns[i].replace(/-/g,"").length === 13){ isbn13 = isbns[i]; break; } }
+  return {
+    source: "openlibrary", externalId: doc.key, title: doc.title,
+    author: (doc.author_name || []).slice(0,3).join(", ") || null,
+    coverUrl: doc.cover_i ? "https://covers.openlibrary.org/b/id/" + doc.cover_i + "-L.jpg" : null,
+    year: doc.first_publish_year != null ? doc.first_publish_year : null,
+    synopsis: null, score: null, volumes: null, genres: [],
+    isbn: isbn13 || isbns[0] || null,
+    publisher: (doc.publisher || [])[0] || null
+  };
+}
+function fetchOpenLibrary(q, limit){
+  var url = "https://openlibrary.org/search.json?q=" + encodeURIComponent(q) + "&limit=" + (limit || 24) + "&fields=key,title,author_name,cover_i,first_publish_year,isbn,publisher";
+  return fetch(url, { headers: { "accept": "application/json" } }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(raw){
+    var docs = raw.docs || [];
+    var ordered = docs.filter(function(d){ return d.cover_i; }).concat(docs.filter(function(d){ return !d.cover_i; }));
+    var seen = {}, out = [];
+    ordered.forEach(function(d){
+      var m = mapOpenLibrary(d);
+      if(m && !seen[normalizeKey(m.title)]){ seen[normalizeKey(m.title)] = 1; out.push(m); }
+    });
+    return out.slice(0, limit || 24);
+  });
+}
+function ensureCatalogHome(){
+  if(catalogCache.manga !== null || catalogLoading) return;
+  catalogLoading = true;
+  renderCatalog();
+  Promise.allSettled([fetchTopManga(), fetchOpenLibrary("graphic novel bestseller", 24)]).then(function(results){
+    catalogLoading = false;
+    if(results[0].status === "fulfilled") catalogCache.manga = results[0].value;
+    else { catalogCache.manga = []; catalogCache.mangaError = "El catálogo de manga no responde ahora mismo. Inténtalo de nuevo en unos segundos."; }
+    if(results[1].status === "fulfilled") catalogCache.comics = results[1].value;
+    else { catalogCache.comics = []; catalogCache.comicsError = "El catálogo de cómics no responde ahora mismo. Inténtalo de nuevo en unos segundos."; }
+    renderCatalog();
+  });
+}
+function catalogCardHTML(cat){
+  var flag = ownedFlagFor(cat);
+  var kind = cat.source === "openlibrary" ? "comic" : "manga";
+  var sub = [cat.author, cat.year].filter(Boolean).join(" · ");
+  if(cat.score != null) sub += (sub ? " · " : "") + "★ " + Number(cat.score).toFixed(1);
+  return '<li><button type="button" class="card-btn" data-open-catalog="' + esc(cat.source + ":" + cat.externalId) + '" aria-label="Ver ' + esc(cat.title) + '">' +
+    '<span class="cover-frame">' + coverHTML(cat.coverUrl, cat.title, kind) +
+    (flag === "owned" ? '<span class="badge-owned">' + ICONS.check + ' Ya lo tienes</span>' : flag === "wishlist" ? '<span class="badge-wish">En deseos</span>' : '') +
+    '</span><span class="card-title">' + esc(cat.title) + '</span><span class="card-sub">' + esc(sub) + '</span></button>' +
+    (!flag ? '<button type="button" class="btn-quick" data-quick-add="' + esc(cat.source + ":" + cat.externalId) + '" aria-label="Añadir ' + esc(cat.title) + ' a mi estantería">' + ICONS.plus + ' Lo tengo</button>' : '') +
+    '</li>';
+}
+function renderCatalog(){
+  var lede = document.getElementById("catalog-lede");
+  var heading = document.getElementById("catalog-heading");
+  var content = document.getElementById("catalog-content");
+  var back = document.getElementById("catalog-back");
+  var textInput = document.getElementById("catalog-text");
+  document.querySelectorAll("#catalog-kind button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-kind") === ui.catalogKind ? "true" : "false");
+  });
+  textInput.placeholder = ui.catalogKind === "manga" ? "Naruto, Berserk, Vinland Saga…" : "Batman, Watchmen, Sandman…";
+  lede.textContent = ui.catalogKind === "manga"
+    ? "Manga desde Kitsu. Toca un título para verlo y añadirlo a tu estantería."
+    : "Cómics y novelas gráficas desde Open Library. Toca un título para verlo y añadirlo.";
+  var showingSearch = ui.catalogSearch && ui.catalogSearch.kind === ui.catalogKind;
+  back.classList.toggle("hidden", !showingSearch);
+  if(showingSearch){
+    heading.textContent = "Resultados para «" + ui.catalogSearch.query + "»";
+    if(ui.catalogSearch.loading){
+      content.innerHTML = skeletonsHTML();
+    } else if(ui.catalogSearch.error){
+      content.innerHTML = '<div class="center-msg"><p>' + esc(ui.catalogSearch.error) + '</p><button type="button" class="btn-primary" data-action="retry-search">Reintentar</button></div>';
+    } else {
+      catalogCurrent = ui.catalogSearch.items;
+      content.innerHTML = catalogCurrent.length === 0
+        ? '<p class="center-msg" style="font-weight:400;color:var(--dim)">Sin resultados con ese título. Prueba con el título en inglés o en japonés romanizado.</p>'
+        : '<ul class="grid-cards">' + catalogCurrent.map(catalogCardHTML).join("") + '</ul>';
+    }
+    return;
+  }
+  heading.textContent = ui.catalogKind === "manga" ? "Los manga más seguidos" : "Novelas gráficas destacadas";
+  var homeItems = ui.catalogKind === "manga" ? catalogCache.manga : catalogCache.comics;
+  var homeError = ui.catalogKind === "manga" ? catalogCache.mangaError : catalogCache.comicsError;
+  if(homeItems === null){
+    content.innerHTML = skeletonsHTML();
+    return;
+  }
+  if(homeError){
+    content.innerHTML = '<div class="center-msg"><p>' + esc(homeError) + '</p><button type="button" class="btn-primary" data-action="retry-home">Reintentar</button></div>';
+    return;
+  }
+  catalogCurrent = homeItems;
+  content.innerHTML = homeItems.length === 0
+    ? '<p class="center-msg" style="font-weight:400;color:var(--dim)">El catálogo no devolvió títulos ahora mismo.</p>'
+    : '<ul class="grid-cards">' + homeItems.map(catalogCardHTML).join("") + '</ul>';
+}
+function skeletonsHTML(){
+  var out = '<div class="skeletons" aria-label="Cargando catálogo">';
+  for(var i=0;i<9;i++) out += '<div></div>';
+  return out + '</div>';
+}
+function refreshCatalogFlags(){ if(ui.view === "catalogo") renderCatalog(); }
+function findCatalog(key){
+  for(var i=0;i<catalogCurrent.length;i++){
+    if(catalogCurrent[i].source + ":" + catalogCurrent[i].externalId === key) return catalogCurrent[i];
+  }
+  return null;
+}
+function addFromCatalog(cat, status, volume, allowDuplicate, onDuplicate){
+  var kind = cat.source === "openlibrary" ? "comic" : "manga";
+  if(status === "owned" && !allowDuplicate){
+    var sameSource = null;
+    items.forEach(function(r){ if(r.externalId && r.externalId === cat.externalId && r.source === cat.source) sameSource = r; });
+    if(sameSource && sameSource.status === "owned"){ onDuplicate(sameSource); return "duplicate"; }
+    if(sameSource && sameSource.status === "wishlist"){
+      sameSource.status = "owned";
+      if(volume != null) sameSource.volume = volume;
+      saveItems(); renderCollection();
+      return "added";
+    }
+    var dup = findDuplicate({ series: cat.title, volume: volume, isbn: cat.isbn }, null);
+    if(dup){ onDuplicate(dup); return "duplicate"; }
+  }
+  if(status === "owned"){
+    var promoted = null;
+    items.forEach(function(r){ if(r.externalId && r.externalId === cat.externalId && r.source === cat.source && r.status === "wishlist") promoted = r; });
+    if(promoted){
+      promoted.status = "owned";
+      if(volume != null) promoted.volume = volume;
+      saveItems(); renderCollection();
+      return "added";
+    }
+  }
+  var created = sanitizeItem({
+    id: uid(), title: cat.title, series: cat.title, volume: volume, kind: kind,
+    author: cat.author, publisher: cat.publisher, isbn: cat.isbn, coverUrl: cat.coverUrl,
+    year: cat.year, status: status, source: cat.source, externalId: cat.externalId,
+    createdAt: new Date().toISOString()
+  });
+  if(created) items.push(created);
+  saveItems(); renderCollection();
+  return "added";
+}
+function openCatalogDetail(cat){
+  var flag = ownedFlagFor(cat);
+  var kind = cat.source === "openlibrary" ? "comic" : "manga";
+  function row(k, v){ return v ? '<p><span class="k">' + k + ' </span>' + esc(v) + '</p>' : ""; }
+  var meta = row("Autor/a", cat.author) +
+    (cat.year != null ? row("Año", String(cat.year)) : "") +
+    (cat.score != null ? row("Nota", "★ " + Number(cat.score).toFixed(1) + " / 10") : "") +
+    (cat.volumes != null ? row("Tomos", String(cat.volumes)) : "") +
+    row("ISBN", cat.isbn);
+  var chips = cat.genres && cat.genres.length ? '<p class="chips">' + cat.genres.map(function(g){ return '<span>' + esc(g) + '</span>'; }).join("") + '</p>' : "";
+  var sourceName = cat.source === "openlibrary" ? "Open Library" : cat.source === "jikan" ? "MyAnimeList vía Jikan" : cat.source === "kitsu" ? "Kitsu" : "MangaDex";
+  var html =
+    '<div class="detail-flex"><div class="detail-cover">' + coverHTML(cat.coverUrl, cat.title, kind) + '</div>' +
+    '<div class="detail-meta">' + meta + chips + '<p class="source-line">Fuente: ' + sourceName + '</p></div></div>' +
+    (cat.synopsis ? '<p class="synopsis">' + esc(cat.synopsis) + '</p>' : '') +
+    (flag === "owned" ? '<p class="flag-owned">' + ICONS.check + ' Ya está en tu estantería. No lo compres otra vez.</p>' : '') +
+    (flag === "wishlist" ? '<p class="flag-wish">Ya está en tu lista de deseos.</p>' : '') +
+    '<div style="margin-top:1rem"><label class="field"><span>¿Qué tomo tienes? (opcional)</span>' +
+    '<input id="c-volume" inputmode="numeric" placeholder="Ej.: 1 — déjalo vacío si es la serie en general" /></label></div>' +
+    '<div id="c-dup"></div><p class="form-error hidden" id="c-error"></p>' +
+    '<div class="detail-actions">' +
+      '<div class="grid-add"><button type="button" class="btn-primary block" id="c-add-owned">Añadir a mi estantería</button>' +
+      '<button type="button" class="btn-heart" id="c-add-wish">' + ICONS.heart + ' Deseos</button></div>' +
+      '<button type="button" class="btn-outline accented" id="c-series">' + ICONS.grid + ' Marcar los tomos que tengo</button>' +
+      '<p style="margin:0;text-align:center;font-size:.75rem;color:var(--dim)">¿Tienes varios tomos? Márcalos todos de golpe en la cuadrícula, sin formularios.</p>' +
+    '</div>';
+  openSheet(cat.title, html);
+  var pendingArgs = null;
+  function doAdd(status, allowDup){
+    var volRaw = document.getElementById("c-volume").value.trim();
+    var volume = volRaw ? Number(volRaw) : null;
+    pendingArgs = { status: status, volume: volume };
+    var result = addFromCatalog(cat, status, volume, !!allowDup, function(dup){
+      document.getElementById("c-dup").innerHTML =
+        '<div class="dup-box" role="alert" style="margin-top:.75rem"><p class="t fd">¡Ojo, parece repetido!</p>' +
+        '<p>Ya tienes «' + esc(dup.series) + '»' + (dup.volume != null ? ", tomo " + dup.volume : "") + ' en tu estantería.</p>' +
+        '<button type="button" id="c-dup-force">Es otra edición — añadir de todos modos</button></div>';
+      document.getElementById("c-dup-force").addEventListener("click", function(){
+        if(pendingArgs) doAdd(pendingArgs.status, true);
+      });
+    });
+    if(result === "added"){
+      refreshCatalogFlags();
+      notify(status === "wishlist" ? "«" + cat.title + "» está en tu lista de deseos." : "«" + cat.title + "» añadido a tu estantería.");
+      closeSheet();
+    }
+  }
+  document.getElementById("c-add-owned").addEventListener("click", function(){ doAdd("owned", false); });
+  document.getElementById("c-add-wish").addEventListener("click", function(){ doAdd("wishlist", false); });
+  document.getElementById("c-series").addEventListener("click", function(){ openSeriesForCatalog(cat); });
+}
+</script>
+<script>
+"use strict";
+function exportJSON(){
+  var payload = {
+    app: "tomodex",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    items: items
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  var d = new Date();
+  function p(n){ return String(n).padStart(2, "0"); }
+  a.href = url;
+  a.download = "tomodex-coleccion-" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  notify("Copia descargada: " + items.length + " tomo" + (items.length === 1 ? "" : "s") + " en el archivo JSON.");
+}
+function validateImport(data){
+  if(!data || typeof data !== "object") return { ok: false, error: "El archivo no contiene una colección válida de Tomodex." };
+  var arr = Array.isArray(data) ? data : data.items;
+  if(!Array.isArray(arr)) return { ok: false, error: "El archivo no contiene una colección válida de Tomodex." };
+  var cleaned = arr.map(sanitizeItem).filter(Boolean);
+  if(arr.length > 0 && cleaned.length === 0) return { ok: false, error: "Ningún tomo del archivo tiene un formato válido." };
+  return { ok: true, items: cleaned, skipped: arr.length - cleaned.length };
+}
+function openImportConfirm(cleaned, skipped){
+  var owned = cleaned.filter(function(i){ return i.status === "owned"; }).length;
+  var wish = cleaned.length - owned;
+  var series = new Set(cleaned.filter(function(i){ return i.status === "owned"; }).map(function(i){ return normalizeKey(i.series); })).size;
+  var html =
+    '<p style="margin:0;font-size:.9375rem;line-height:1.6">Vas a <strong>sustituir</strong> tu colección actual (' + items.length + ' tomo' + (items.length === 1 ? "" : "s") + ') por la de este archivo. Lo que haya ahora se perderá si no has descargado antes tu copia.</p>' +
+    '<div class="confirm-stats"><div><p class="n fd">' + cleaned.length + '</p><p class="l">tomos en el archivo</p></div>' +
+    '<div><p class="n fd">' + owned + '</p><p class="l">en estantería</p></div>' +
+    '<div><p class="n fd">' + wish + '</p><p class="l">en deseos</p></div></div>' +
+    '<p style="margin:0 0 .5rem;font-size:.875rem;color:var(--dim)">' + series + ' series en la estantería.' + (skipped > 0 ? " " + skipped + " entrada" + (skipped === 1 ? "" : "s") + " del archivo no tenía un formato válido y se ha omitido." : "") + '</p>' +
+    '<div class="detail-actions">' +
+      '<button type="button" class="btn-danger-solid" id="imp-confirm" style="padding:.75rem">Sí, sustituir mi colección</button>' +
+      '<button type="button" class="btn-outline" id="imp-cancel">Cancelar y quedarme con la mía</button>' +
+    '</div>';
+  openSheet("Importar copia", html);
+  document.getElementById("imp-cancel").addEventListener("click", closeSheet);
+  document.getElementById("imp-confirm").addEventListener("click", function(){
+    items = cleaned;
+    saveItems();
+    renderCollection();
+    refreshCatalogFlags();
+    document.getElementById("check-result").innerHTML = "";
+    closeSheet();
+    notify("Colección importada: " + cleaned.length + " tomo" + (cleaned.length === 1 ? "" : "s") + ".");
+  });
+}
+function openImportError(message){
+  openSheet("No se pudo importar",
+    '<p style="margin:0;font-size:.9375rem;line-height:1.6">' + esc(message) + '</p>' +
+    '<div class="detail-actions"><button type="button" class="btn-primary block" id="imp-err-ok">Entendido</button></div>');
+  document.getElementById("imp-err-ok").addEventListener("click", closeSheet);
+}
+function handleImportFile(file){
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try{ data = JSON.parse(String(reader.result || "")); }
+    catch(e){ openImportError("El archivo no es un JSON válido. Elige la copia que descargaste desde Tomodex."); return; }
+    var result = validateImport(data);
+    if(!result.ok){ openImportError(result.error); return; }
+    if(result.items.length === 0){ openImportError("El archivo está vacío: no trae ningún tomo."); return; }
+    openImportConfirm(result.items, result.skipped);
+  };
+  reader.onerror = function(){ openImportError("No se pudo leer el archivo."); };
+  reader.readAsText(file);
+}
+
+function runCheck(){
+  var q = document.getElementById("check-text").value.trim();
+  var volRaw = document.getElementById("check-volume").value.trim();
+  var volume = volRaw ? Number(volRaw) : null;
+  var box = document.getElementById("check-result");
+  if(!q){ box.innerHTML = ""; return; }
+  var nq = normalizeKey(q);
+  var matches = items.filter(function(row){
+    if(row.status !== "owned") return false;
+    var inSeries = normalizeKey(row.series).indexOf(nq) >= 0 || nq.indexOf(normalizeKey(row.series)) >= 0;
+    var inTitle = normalizeKey(row.title).indexOf(nq) >= 0;
+    if(!inSeries && !inTitle) return false;
+    if(volume != null && row.volume != null && row.volume !== volume) return false;
+    return true;
+  });
+  if(matches.length){
+    box.innerHTML = '<div class="alert-danger"><p class="t fd">¡Ya lo tienes! No lo compres.</p><ul class="check-list">' +
+      matches.map(function(m){
+        return '<li><button type="button" data-open-item="' + esc(m.id) + '">' + esc(m.series) + (m.volume != null ? " · Tomo " + m.volume : "") + (m.publisher ? " (" + esc(m.publisher) + ")" : "") + '</button></li>';
+      }).join("") + '</ul></div>';
+  } else {
+    box.innerHTML = '<div class="alert-ok"><p class="t fd">No está en tu colección.</p><p>Puedes comprarlo tranquilo: no lo tienes repetido.</p></div>';
+  }
+}
+
+function setView(view){
+  ui.view = view;
+  document.getElementById("tab-coleccion").setAttribute("aria-selected", view === "coleccion" ? "true" : "false");
+  document.getElementById("tab-catalogo").setAttribute("aria-selected", view === "catalogo" ? "true" : "false");
+  document.getElementById("view-coleccion").classList.toggle("hidden", view !== "coleccion");
+  document.getElementById("view-catalogo").classList.toggle("hidden", view !== "catalogo");
+  document.getElementById("btn-add-top").classList.toggle("hidden", view !== "coleccion");
+  if(view === "catalogo"){ ensureCatalogHome(); renderCatalog(); }
+  window.scrollTo({ top: 0 });
+}
+function runCatalogSearch(){
+  var q = document.getElementById("catalog-text").value.trim();
+  if(q.length < 2) return;
+  var kind = ui.catalogKind;
+  ui.catalogSearch = { query: q, kind: kind, loading: true, error: null, items: [] };
+  renderCatalog();
+  var fetcher = kind === "manga" ? fetchMangaSearch(q) : fetchOpenLibrary(q, 24);
+  fetcher.then(function(list){
+    if(ui.catalogSearch && ui.catalogSearch.query === q && ui.catalogSearch.kind === kind){
+      ui.catalogSearch = { query: q, kind: kind, loading: false, error: null, items: list };
+      renderCatalog();
+    }
+  }).catch(function(){
+    if(ui.catalogSearch && ui.catalogSearch.query === q && ui.catalogSearch.kind === kind){
+      ui.catalogSearch = { query: q, kind: kind, loading: false, items: [],
+        error: kind === "manga" ? "El catálogo de manga no responde ahora mismo. Espera unos segundos y reinténtalo." : "Open Library no responde ahora mismo. Reinténtalo en unos segundos." };
+      renderCatalog();
+    }
+  });
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target;
+  var openItemBtn = t.closest ? t.closest("[data-open-item]") : null;
+  if(openItemBtn){
+    var it = getItem(openItemBtn.getAttribute("data-open-item"));
+    if(it){ closeSheet(); openItemDetail(it); }
+    return;
+  }
+  var seriesBtn = t.closest ? t.closest("[data-open-series]") : null;
+  if(seriesBtn){
+    var sit = getItem(seriesBtn.getAttribute("data-open-series"));
+    if(sit) openSeriesForItem(sit);
+    return;
+  }
+  var catBtn = t.closest ? t.closest("[data-open-catalog]") : null;
+  if(catBtn){
+    var cat = findCatalog(catBtn.getAttribute("data-open-catalog"));
+    if(cat) openCatalogDetail(cat);
+    return;
+  }
+  var quickBtn = t.closest ? t.closest("[data-quick-add]") : null;
+  if(quickBtn){
+    var qcat = findCatalog(quickBtn.getAttribute("data-quick-add"));
+    if(qcat){
+      var res = addFromCatalog(qcat, "owned", null, false, function(){
+        notify("«" + qcat.title + "» ya está en tu estantería. ¡Repetido evitado!");
+      });
+      if(res === "added"){ refreshCatalogFlags(); notify("«" + qcat.title + "» añadido a tu estantería."); }
+    }
+    return;
+  }
+  var actionBtn = t.closest ? t.closest("[data-action]") : null;
+  if(actionBtn){
+    var action = actionBtn.getAttribute("data-action");
+    if(action === "add-manual") openItemForm(null);
+    if(action === "go-catalog") setView("catalogo");
+    if(action === "retry-home"){ catalogCache.manga = null; catalogCache.comics = null; catalogCache.mangaError = null; catalogCache.comicsError = null; catalogLoading = false; ensureCatalogHome(); renderCatalog(); }
+    if(action === "retry-search") runCatalogSearch();
+  }
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape" && sheetRoot.innerHTML) closeSheet();
+});
+
+document.getElementById("tab-coleccion").addEventListener("click", function(){ setView("coleccion"); });
+document.getElementById("tab-catalogo").addEventListener("click", function(){ setView("catalogo"); });
+document.getElementById("btn-add-top").addEventListener("click", function(){ openItemForm(null); });
+document.getElementById("notice-close").addEventListener("click", function(){ document.getElementById("notice").classList.add("hidden"); });
+document.getElementById("check-form").addEventListener("submit", function(ev){ ev.preventDefault(); runCheck(); });
+document.getElementById("btn-export").addEventListener("click", exportJSON);
+var importFileInput = document.getElementById("import-file");
+document.getElementById("btn-import").addEventListener("click", function(){ importFileInput.click(); });
+importFileInput.addEventListener("change", function(){
+  handleImportFile(importFileInput.files && importFileInput.files[0]);
+  importFileInput.value = "";
+});
+document.querySelectorAll("#filter-status button").forEach(function(b){
+  b.addEventListener("click", function(){ ui.statusFilter = b.getAttribute("data-status"); renderCollection(); });
+});
+document.querySelectorAll("#filter-kind button").forEach(function(b){
+  b.addEventListener("click", function(){
+    ui.kindFilter = b.getAttribute("data-kind");
+    document.querySelectorAll("#filter-kind button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    renderCollection();
+  });
+});
+document.getElementById("filter-recent").addEventListener("click", function(){
+  ui.sortRecent = !ui.sortRecent;
+  this.setAttribute("aria-pressed", ui.sortRecent ? "true" : "false");
+  renderCollection();
+});
+document.getElementById("shelf-search").addEventListener("input", function(){ ui.shelfSearch = this.value; renderCollection(); });
+document.querySelectorAll("#catalog-kind button").forEach(function(b){
+  b.addEventListener("click", function(){ ui.catalogKind = b.getAttribute("data-kind"); renderCatalog(); });
+});
+document.getElementById("catalog-form").addEventListener("submit", function(ev){ ev.preventDefault(); runCatalogSearch(); });
+document.getElementById("catalog-back").addEventListener("click", function(){
+  ui.catalogSearch = null;
+  document.getElementById("catalog-text").value = "";
+  renderCatalog();
+});
+
+items = loadItems();
+renderCollection();
+</script>
+</body>
+</html>
